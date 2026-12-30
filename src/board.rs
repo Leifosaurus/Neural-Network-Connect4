@@ -1,19 +1,19 @@
 use crate::{COLS, ROWS};
 
-pub fn board_to_input_array(board_n: u64, board_e: u64, board_y: u64) -> [f32; 3 * ROWS * COLS] {
-    let mut out = [0.0; 3 * ROWS * COLS];
-    let boards: [u64; 3] = [board_n, board_e, board_y];
-    for i in 0..3 {
-        let mut board = boards[i];
+pub fn board_to_input_array(board_e: u64, board_y: u64) -> [f32; 2 * ROWS * COLS] {
+    let mut out = [0.0; 2 * ROWS * COLS];
+    let boards = [board_e, board_y];
+
+    for (ch, board) in boards.into_iter().enumerate() {
+        let base = ch * ROWS * COLS;
         for row in 0..ROWS {
             for col in 0..COLS {
-                out[i * ROWS * COLS + row * COLS + col] = (board & 1) as f32;
-                board >>= 1;
+                let bit_index = row * (COLS + 1) + col;
+                out[base + row * COLS + col] = ((board >> bit_index) & 1) as f32;
             }
-            board >>= 1;
         }
     }
-    return out.into_iter().rev().collect::<Vec<f32>>().try_into().unwrap();
+    return out;
 }
 
 pub fn check_winner(board: u64) -> bool {
@@ -21,7 +21,7 @@ pub fn check_winner(board: u64) -> bool {
     for &direction in &directions {
         let mut temp_board = board;
         for _ in 0..3 {
-            temp_board &= board >> direction;
+            temp_board &= temp_board >> direction;
         }
         if temp_board != 0 {
             return true;

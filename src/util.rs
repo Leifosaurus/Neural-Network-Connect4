@@ -3,6 +3,23 @@ use crate::{COLS, ROWS};
 pub fn sigmoid(x: f32) -> f32 {
     1.0 / (1.0 + (-x).exp())
 }
+pub fn sigmoid_derivative(x: f32) -> f32 {
+    return x * (1.0 - x);
+}
+
+pub fn get_data_count(path: &str) -> usize {
+    let mut count = 0;
+    if let Ok(entries) = std::fs::read_dir(path) {
+        for entry in entries {
+            if let Ok(entry) = entry {
+                if entry.path().is_file() {
+                    count += 1;
+                }
+            }
+        }
+    }
+    return count;
+}
 
 pub fn print_layer(layer: &[f32], cols: usize, rows: usize, decimal_places: usize) {
     for (i, val) in layer.iter().enumerate() {

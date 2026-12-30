@@ -58,7 +58,7 @@ impl Layer {
         let biases = vec![0.0; output_size];
         return Layer { weights, biases };
     }
-    fn forward(&self, input: &[f32]) -> Vec<f32> {
+    pub fn forward(&self, input: &[f32]) -> Vec<f32> {
         let mut output = vec![0.0; self.biases.len()];
         for (j, bias) in self.biases.iter().enumerate() {
             output[j] = *bias;

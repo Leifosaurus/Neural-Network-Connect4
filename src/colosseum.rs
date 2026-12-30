@@ -1,6 +1,6 @@
 use crate::neural_network::Network;
 use crate::board::check_winner;
-
+use crate::util::print_board;
 
 
 pub fn fight(network_1: &Network, network_2: &Network) -> (bool, bool) {
@@ -10,7 +10,7 @@ pub fn fight(network_1: &Network, network_2: &Network) -> (bool, bool) {
     let mask = 0b00000000_00000000_01111111_01111111_01111111_01111111_01111111_01111111;
 
     loop {
-        let input_layer = crate::board::board_to_input_array(board_n, board_e, board_y);
+        let input_layer = crate::board::board_to_input_array(board_e, board_y);
         let output = network_1.forward(&input_layer);
         let mut best_move = 0;
         let mut best_value = f32::MIN;
@@ -33,7 +33,7 @@ pub fn fight(network_1: &Network, network_2: &Network) -> (bool, bool) {
             return (false, false);
         }
 
-        let input_layer = crate::board::board_to_input_array(board_n, board_e, board_y);
+        let input_layer = crate::board::board_to_input_array(board_e, board_y);
         let output = network_2.forward(&input_layer);
         let mut best_move = 0;
         let mut best_value = f32::MIN;
